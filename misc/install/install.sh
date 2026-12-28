@@ -54,7 +54,7 @@ if command -v sha256sum > /dev/null 2>&1; then
 else
   sum="shasum -a 256"
 fi
-(cd "$tmp" && grep " $archive\$" SHA256SUMS | $sum -c > /dev/null 2>&1) || fail "$archive doesn't match SHA256SUMS"
+(cd "$tmp" && grep " $archive\$" SHA256SUMS | $sum -c - > /dev/null 2>&1) || fail "$archive doesn't match SHA256SUMS"
 
 mkdir -p "$DIR"
 tar -xzf "$tmp/$archive" -C "$tmp" cttt

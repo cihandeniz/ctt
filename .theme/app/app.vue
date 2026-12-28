@@ -4,8 +4,26 @@
       <img src="/logo.svg" alt="" class="h-7">
       CTT
     </NuxtLink>
-    <nav class="ml-auto flex flex-wrap gap-x-6 max-sm:gap-x-4 max-sm:text-sm">
+    <button
+      type="button"
+      aria-label="Menu"
+      :aria-expanded="open"
+      class="ml-auto cursor-pointer px-2 text-2xl leading-none text-strong hover:text-brand md:hidden"
+      @click="open = !open"
+    >
+      {{ open ? "×" : "☰" }}
+    </button>
+    <nav
+      class="flex gap-x-6 max-md:w-full max-md:flex-col max-md:gap-y-2 max-md:pt-4 md:ml-auto"
+      :class="{ 'max-md:hidden': !open }"
+      @click="open = false"
+    >
       <NuxtLink v-for="[title, path] in menu" :key="path" :to="path" exact-active-class="text-brand!">{{ title }}</NuxtLink>
+      <div class="flex gap-x-6">
+        <a v-for="{ icon, title, url } in links" :key="icon" :href="url" :title="title" :aria-label="title">
+          <Icon :name="icon" />
+        </a>
+      </div>
     </nav>
   </header>
   <NuxtPage />
@@ -31,18 +49,31 @@
         >
           {{ title }}
         </NuxtLink>
+        <a
+          v-for="{ icon, text, url } in links"
+          :key="icon"
+          :href="url"
+          class="block py-0.5 text-dim hover:text-brand"
+        >
+          <Icon :name="icon" /> {{ text }}
+        </a>
       </nav>
     </footer>
   </div>
 </template>
 <script setup lang="ts">
-import { repository } from "~~/pages";
+import { repository, room } from "~~/pages";
 
+const open = ref(false);
 const menu = [
   ["Language", "/lang"],
   ["Examples", "/lang/examples"],
   ["Tool", "/docs/tool"],
   ["Agents", "/lang/agents/language"],
-  ["GitHub", repository]
+  ["Release notes", "/docs/release-notes"]
 ];
+const links = [
+  { icon: "github", title: "GitHub", text: "mouseless/ctt", url: repository },
+  { icon: "matrix", title: "Matrix", text: room, url: `https://matrix.to/#/${room}` }
+] as const;
 </script>

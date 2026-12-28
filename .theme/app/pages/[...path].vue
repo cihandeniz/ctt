@@ -1,7 +1,7 @@
 <template>
-  <main v-if="home" class="mx-auto max-w-232 px-6">
+  <main v-if="home" class="mx-auto max-w-352 px-6 [--width-content:100%]">
     <Cubes />
-    <ContentRenderer :value="page" class="content" />
+    <ContentRenderer :value="page" class="content [&>h1]:text-center [&>h1+p]:text-center" />
   </main>
   <main
     v-else

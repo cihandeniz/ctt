@@ -242,6 +242,10 @@ The language's acceptance contract. Never edit a fixture to pass.
   goes from a `release/*` pull request labelled `publish`, the docs site
   uploaded beside it; the version lives in `tool/shard.yml` alone, the docs
   writing `<version>`.
+- A change users see gets a line in [unreleased.md](../unreleased.md), under
+  `## Features`, `## Breaking Changes`, `## Improvements` or `## Bugfixes`; a
+  release moves them to its version in
+  [docs/release-notes/](../docs/release-notes/README.md), leaving the title.
 - [misc/evals/](../misc/evals/README.md) runs propose their spec gaps for PLAN.
 - A proposed rule rewrite uses only what CTT can express today, checked
   against the spec and `tool/run/src/ctt/functions/`; never one that waits on

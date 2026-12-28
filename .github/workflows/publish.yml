@@ -98,8 +98,9 @@ jobs:
       - name: Install Dependencies
         run: shards install
       - name: Build
+        # On Windows, Crystal links its DLLs unless told not to.
         if: ${{ !matrix.static }}
-        run: shards build --release --no-debug
+        run: shards build --release --no-debug ${{ matrix.windows && '--static' || '' }}
       - name: Build Static
         # A static build needs Alpine's musl, so it runs in Crystal's Alpine
         # image, for the runner's architecture. lib/ links the stage shards by
@@ -117,6 +118,11 @@ jobs:
         run: |
           otool -L bin/cttt
           ! otool -L bin/cttt | tail -n +2 | grep -Ev '^\s*/(usr/lib|System)/'
+      - name: Check DLLs
+        # A Windows binary may load only the system's DLLs, never Crystal's.
+        if: ${{ matrix.windows }}
+        run: |
+          ! grep -aEio '(pcre2-8|iconv-2|gc|vcruntime140)\.dll' bin/cttt.exe
       - name: Run Examples
         working-directory: lang/examples
         run: |
