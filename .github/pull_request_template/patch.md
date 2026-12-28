@@ -4,6 +4,7 @@
 
 <!-- Here, the tasks to be completed before the release -->
 
+- [ ] Move `unreleased.md` into `docs/release-notes/`
 - [ ] Update the version in `tool/shard.yml`
 - [ ] Label `publish` to create the GitHub release
 

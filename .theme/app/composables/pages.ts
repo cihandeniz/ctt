@@ -14,9 +14,10 @@ export async function useGroups() {
       { title: "Functions", path: "/lang/functions" },
       { title: "Selectors", path: "/lang/selectors" },
       { title: "Tool", path: "/docs", index: "Overview" },
+      { title: "Release notes", path: "/docs/release-notes", index: "Overview" },
       { title: "Language", path: "/lang/agents", links: "/docs" },
       { title: "Tool", path: "/docs/agents", links: "/docs" }
-    ].map(group => {
+    ].map((group, _, groups) => {
       // Pages go in the order the group's own page, or the one named, links them,
       // the rest by title.
       const index = pages.find(page => page.path === (group.links ?? group.path));
@@ -26,7 +27,7 @@ export async function useGroups() {
       return {
         ...group,
         pages: pages
-          .filter(page => page.path === group.path || page.path.replace(/\/[^/]*$/, "") === group.path)
+          .filter(page => (groups.find(({ path }) => path === page.path)?.path ?? page.path.replace(/\/[^/]*$/, "")) === group.path)
           .sort((a, b) => place(a) - place(b) || a.title.localeCompare(b.title))
           .map(({ path, title }) => ({ path, title: path === group.path ? group.index! : title }))
       };

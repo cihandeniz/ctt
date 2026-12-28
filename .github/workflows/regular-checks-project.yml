@@ -72,7 +72,13 @@ jobs:
         working-directory: .
         run: make format && git diff --exit-code -- tool
       - name: Build
-        run: shards build --release
+        # On Windows, Crystal links its DLLs unless told not to.
+        run: shards build --release ${{ startsWith(matrix.platform, 'windows') && '--static' || '' }}
+      - name: Check DLLs
+        # A Windows binary may load only the system's DLLs, never Crystal's.
+        if: startsWith(matrix.platform, 'windows')
+        run: |
+          ! grep -aEio '(pcre2-8|iconv-2|gc|vcruntime140)\.dll' bin/cttt.exe
       - name: Each Shard Alone
         # A lower shard naming an upper one compiles in the binary; it fails
         # only when the shard and its own specs compile without the rest.

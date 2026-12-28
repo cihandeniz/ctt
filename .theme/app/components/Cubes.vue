@@ -1,5 +1,5 @@
 <template>
-  <div class="mb-4 flex flex-col items-center">
+  <div class="relative mx-auto mb-4 max-w-md">
     <svg
       viewBox="-4 -4 8 8"
       role="img"
@@ -11,7 +11,7 @@
     >
       <path v-for="(face, i) in faces" :key="i" :d="face.d" :style="{ fill: face.fill }" />
     </svg>
-    <div role="group" aria-label="View">
+    <div role="group" aria-label="View" class="absolute top-1/2 right-0 flex -translate-y-1/2 flex-col gap-1">
       <button
         v-for="[name, label] in [['top', 'Top'], ['3d', '3D']]"
         :key="name"

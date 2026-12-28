@@ -3,17 +3,6 @@
 Cascading Tree Transformer (CTT) turns a source tree into a target tree by
 running sheets (`.ctts`) of cascading rules, in a CSS-like language of its own.
 
-## Documentation
-
-- [lang/](lang/README.md): the language, by topic
-- [lang/cttl.ebnf.md](lang/cttl.ebnf.md): the grammar, W3C EBNF drawn as
-  railroads
-- [lang/examples/](lang/examples/README.md): whole sheets, with the trees they
-  run on
-- [docs/tool.md](docs/tool.md): running `cttt`: `run`, `check` and `inspect`
-- [docs/inspect.md](docs/inspect.md): reading what `cttt inspect` answers
-- [docs/architecture.md](docs/architecture.md): how it's built
-
 ## Install
 
 On Linux and macOS:
@@ -32,6 +21,18 @@ The script installs the latest release for the machine it runs on. It goes into
 `~/.local/bin`, or `%LOCALAPPDATA%\Programs\cttt` on Windows.
 [docs/tool.md](docs/tool.md#install) covers a version, another folder and
 uninstalling.
+
+## Documentation
+
+- [lang/](lang/README.md): the language, by topic
+- [lang/cttl.ebnf.md](lang/cttl.ebnf.md): the grammar, W3C EBNF drawn as
+  railroads
+- [lang/examples/](lang/examples/README.md): whole sheets, with the trees they
+  run on
+- [docs/tool.md](docs/tool.md): running `cttt`: `run`, `check` and `inspect`
+- [docs/inspect.md](docs/inspect.md): reading what `cttt inspect` answers
+- [docs/architecture.md](docs/architecture.md): how it's built
+- [docs/release-notes/](docs/release-notes/README.md): what each release changed
 
 ## Intro
 

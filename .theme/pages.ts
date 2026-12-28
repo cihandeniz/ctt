@@ -1,4 +1,5 @@
 export const repository = "https://github.com/mouseless/ctt";
+export const room = "#ctt:mouseless.org";
 
 // Read on GitHub only: they're for working on the tool, not with it.
 export const unpublished = ["docs/architecture.md", "docs/speed.md"];

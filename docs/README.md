@@ -24,6 +24,8 @@
 | [speed.md]        | How long does each stage    | When a bench runs, or an   |
 |                   | take, and what keeps it     | idea is built or dropped   |
 |                   | fast?                       |                            |
+| [release-notes/]  | What did each release       | With each release          |
+|                   | change?                     |                            |
 
 <details>
 <summary><b>For agents</b>: what to read, and what not to</summary>
@@ -72,6 +74,7 @@ See [../README.md](../README.md) at the repo root for a quick start.
 [inspect.md]: inspect.md
 [architecture.md]: architecture.md
 [speed.md]: speed.md
+[release-notes/]: release-notes/README.md
 [lang/agents/language.md]: ../lang/agents/language.md
 [agents/tool.md]: agents/tool.md
 [agents/inspect.md]: agents/inspect.md
